@@ -20,9 +20,62 @@ To Implement Diffie Hellman Key Exchange Algorithm
 
 ## Program:
 
+```
+#include <stdio.h>
+
+long long power(long long base, long long exp, long long mod)
+{
+    long long result = 1;
+
+    while (exp > 0)
+    {
+        result = (result * base) % mod;
+        exp--;
+    }
+
+    return result;
+}
+
+int main()
+{
+    long long P, G, a, b;
+    long long x, y, ka, kb;
+
+    printf("Enter Prime Number (P): ");
+    scanf("%lld", &P);
+
+    printf("Enter Primitive Root (G): ");
+    scanf("%lld", &G);
+
+    printf("Enter Private Key of Alice: ");
+    scanf("%lld", &a);
+
+    printf("Enter Private Key of Bob: ");
+    scanf("%lld", &b);
+
+    x = power(G, a, P);
+    y = power(G, b, P);
+
+    ka = power(y, a, P);
+    kb = power(x, b, P);
+
+    printf("\nAlice Public Key: %lld", x);
+    printf("\nBob Public Key: %lld", y);
+
+    printf("\n\nAlice Shared Key: %lld", ka);
+    printf("\nBob Shared Key: %lld", kb);
+
+    if (ka == kb)
+        printf("\n\nKey Exchange Successful!");
+
+    return 0;
+}
+
+```
 
 
 ## Output:
+<img width="1250" height="715" alt="image" src="https://github.com/user-attachments/assets/f34def36-26ea-4b17-ab1d-0351b5a36ca9" />
 
 
 
